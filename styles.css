@@ -1,0 +1,246 @@
+:root {
+  --crimson: #9f1239;
+  --crimson-dark: #881337;
+  --blue: #1d70b8;
+  --blue-dark: #155892;
+  --orange: #ea580c;
+  --bg: #f8fafc;
+  --card: #ffffff;
+  --border: #e2e8f0;
+  --text: #0f172a;
+  --muted: #64748b;
+}
+
+* { box-sizing: border-box; }
+body { margin: 0; font-family: system-ui, -apple-system, "Segoe UI", sans-serif; background: var(--bg); color: var(--text); }
+.topbar { display: flex; justify-content: space-between; align-items: center; padding: 14px 28px; background: var(--crimson); color: #fff; }
+.brand { font-weight: 700; font-size: 1.15rem; }
+.top-actions { display: flex; gap: 10px; align-items: center; }
+.badge { background: rgba(255, 255, 255, 0.18); padding: 4px 10px; border-radius: 999px; font-size: 0.9rem; }
+.container { max-width: 1200px; margin: 28px auto; padding: 0 20px; }
+.hidden { display: none !important; }
+
+.welcome-screen { text-align: center; }
+.welcome-screen h1 { margin: 0 0 8px; font-size: 2rem; }
+.subtitle { color: var(--muted); margin: 0 0 28px; }
+.role-grid { display: grid; grid-template-columns: repeat(3, minmax(0, 1fr)); gap: 20px; align-items: stretch; }
+.role-card { background: var(--card); border: 2px solid var(--crimson); border-radius: 16px; padding: 26px 20px; display: flex; flex-direction: column; align-items: center; justify-content: space-between; gap: 12px; min-height: 245px; }
+.role-card-admin { border-color: #0f172a; background: #f8fafc; }
+.role-card-admin .btn-primary { background: #0f172a; }
+.role-card-admin .btn-primary:hover { background: #1e293b; }
+.role-icon { font-size: 2.5rem; line-height: 1; }
+.role-card h2 { margin: 0; font-size: 1.35rem; }
+.role-card p { margin: 0; color: var(--muted); font-size: 0.94rem; }
+.login-switch { margin-top: 28px; color: var(--muted); }
+.link-btn { background: none; border: none; color: var(--crimson); font-weight: 700; text-decoration: underline; cursor: pointer; font-size: 1rem; }
+
+.card, .tab { background: var(--card); border: 1px solid var(--border); border-radius: 12px; padding: 20px; margin-top: 14px; }
+.auth-card { max-width: 480px; margin: 0 auto; }
+.auth-head { display: flex; justify-content: space-between; align-items: center; margin-bottom: 14px; }
+.stack { display: flex; flex-direction: column; gap: 12px; }
+.stack-sm { display: flex; flex-direction: column; gap: 6px; }
+.mt-10 { margin-top: 10px; }
+.mt-14 { margin-top: 14px; }
+label { display: flex; flex-direction: column; gap: 5px; font-size: 0.92rem; }
+input, select, button { padding: 10px 14px; border-radius: 8px; border: 1px solid #cbd5e1; font-size: 0.95rem; }
+
+.btn-primary { background: var(--crimson); color: #fff; border: none; cursor: pointer; font-weight: 600; width: 100%; }
+.btn-primary:hover { background: var(--crimson-dark); }
+.btn-outline { background: transparent; color: inherit; border: 1px solid currentColor; cursor: pointer; }
+.topbar .btn-outline { color: #fff; }
+.btn-outline-sm { padding: 5px 10px; font-size: 0.84rem; font-weight: 700; background: #fff; cursor: pointer; }
+
+/* Hospital, NGO & Admin Dashboards */
+.role-dash-shell { background: var(--card); border: 1px solid var(--border); border-radius: 14px; padding: 22px; }
+.role-dash-head { display: flex; justify-content: space-between; align-items: flex-start; gap: 12px; flex-wrap: wrap; padding-bottom: 14px; border-bottom: 1px solid var(--border); margin-bottom: 16px; }
+.role-dash-head h2 { margin: 0 0 4px; }
+.role-dash-grid { display: grid; grid-template-columns: repeat(2, minmax(0, 1fr)); gap: 16px; }
+.role-box { border: 1px solid var(--border); border-radius: 12px; padding: 16px; background: #f8fafc; }
+.role-box h3 { margin: 0 0 10px; }
+.hosp-req-grid { display: grid; grid-template-columns: repeat(4, minmax(0, 1fr)) auto; gap: 10px; align-items: end; }
+.hosp-submit-btn { margin-top: 0; padding: 10px 16px; }
+.admin-tabs { display: flex; gap: 8px; flex-wrap: wrap; }
+.admin-tab-btn { background: #f1f5f9; border: 1px solid #cbd5e1; color: var(--text); font-weight: 700; cursor: pointer; padding: 8px 14px; }
+.admin-tab-btn.active { background: #0f172a; border-color: #0f172a; color: #fff; }
+.admin-sub-tabs { display: flex; gap: 8px; flex-wrap: wrap; padding-bottom: 10px; border-bottom: 1px solid var(--border); }
+.admin-sub-btn { background: #eaf3fb; border: 1px solid #93c5fd; color: #1e3a8a; font-weight: 700; cursor: pointer; padding: 7px 14px; font-size: 0.88rem; }
+.admin-sub-btn.active { background: var(--blue); border-color: var(--blue); color: #fff; }
+.admin-verify-grid { display: grid; grid-template-columns: repeat(3, minmax(0, 1fr)) auto; gap: 10px; align-items: end; }
+
+/* Patient Dashboard */
+.patient-shell { display: grid; grid-template-columns: 220px 1fr; background: var(--card); border: 1px solid var(--border); border-radius: 14px; overflow: hidden; min-height: 540px; }
+.patient-sidebar { background: #eaf3fb; border-right: 1px solid #cfe0f0; padding: 18px 14px; }
+.patient-greet { font-weight: 700; font-size: 1.15rem; color: var(--blue-dark); margin-bottom: 16px; }
+.patient-nav { display: flex; flex-direction: column; gap: 8px; }
+.nav-item { text-align: left; background: #fff; border: 1px solid #cbd5e1; color: var(--text); cursor: pointer; font-weight: 600; }
+.nav-item.active { background: var(--blue); border-color: var(--blue); color: #fff; }
+.patient-main { padding: 22px; }
+.finder-top { display: grid; grid-template-columns: 1.1fr 1fr; gap: 22px; align-items: start; }
+.finder-label { font-weight: 700; margin-bottom: 10px; display: flex; align-items: center; gap: 8px; }
+.step-dot { display: inline-flex; align-items: center; justify-content: center; width: 22px; height: 22px; border-radius: 999px; background: var(--crimson); color: #fff; font-size: 0.78rem; font-weight: 700; }
+.bg-grid { display: grid; grid-template-columns: repeat(4, minmax(0, 1fr)); gap: 10px; }
+.bg-btn { background: #fff; border: 2px solid #cbd5e1; font-weight: 700; cursor: pointer; }
+.bg-btn.active { background: #dc2626; border-color: #dc2626; color: #fff; }
+.urgency-row { display: flex; gap: 8px; flex-wrap: wrap; margin-bottom: 12px; }
+.urg-btn { background: #f1f5f9; font-weight: 600; cursor: pointer; padding: 7px 12px; }
+.urg-btn.active { background: #dc2626; border-color: #dc2626; color: #fff; }
+.mini-inputs { display: grid; grid-template-columns: 1fr 1fr; gap: 10px; margin-bottom: 12px; }
+.slip-box { border: 2px solid #7c3aed; border-radius: 12px; padding: 12px; background: #faf5ff; }
+.slip-title { display: flex; align-items: center; gap: 8px; font-weight: 700; color: #5b21b6; }
+.btn-find { width: 100%; margin-top: 16px; background: var(--blue); color: #fff; border: none; font-weight: 700; letter-spacing: 0.4px; cursor: pointer; display: flex; align-items: center; justify-content: center; gap: 10px; padding: 13px 16px; }
+.btn-find:hover { background: var(--blue-dark); }
+.section-heading { margin: 12px 0 10px; display: flex; align-items: center; gap: 8px; font-size: 1.05rem; }
+.item { border: 1px solid var(--border); border-radius: 10px; padding: 12px; margin-top: 10px; background: #fff; }
+.item-closed { opacity: 0.72; background: #f8fafc; }
+.item-head { display: flex; justify-content: space-between; gap: 12px; flex-wrap: wrap; margin-bottom: 8px; }
+.result-row { display: grid; grid-template-columns: 1.7fr 0.7fr 0.7fr auto; gap: 10px; align-items: center; padding: 8px 0; border-top: 1px solid #f1f5f9; }
+.accepted-row { background: #f0fdf4; border-radius: 8px; padding: 8px 10px; }
+.row-actions { display: flex; gap: 6px; align-items: center; flex-wrap: wrap; }
+.btn-map-sm { padding: 4px 10px; font-size: 0.8rem; font-weight: 700; background: var(--blue); color: #fff; border: none; border-radius: 999px; cursor: pointer; }
+.btn-close-req { padding: 4px 11px; font-size: 0.8rem; font-weight: 700; background: #0f766e; color: #fff; border: none; border-radius: 999px; cursor: pointer; }
+
+.status-bar { display: flex; flex-wrap: wrap; gap: 18px; align-items: center; background: #fffbeb; border: 1px solid #f59e0b; border-radius: 12px; padding: 12px 16px; }
+.pill { padding: 3px 10px; border-radius: 999px; color: #fff; font-size: 0.82rem; }
+.pill-warn { background: #f59e0b; }
+.pill-ok { background: #16a34a; }
+.pill-crit { background: #dc2626; }
+
+/* Donor Dashboard */
+.donor-split-shell { display: flex; flex-direction: column; gap: 18px; background: var(--card); border: 1px solid var(--border); border-radius: 14px; padding: 22px; }
+.donor-header-bar { display: flex; justify-content: space-between; align-items: flex-start; gap: 14px; flex-wrap: wrap; padding-bottom: 14px; border-bottom: 1px solid var(--border); }
+.donor-title-wrap { display: flex; align-items: center; gap: 12px; }
+.donor-title-emoji { width: 48px; height: 48px; border-radius: 14px; background: #fef2f2; border: 2px solid #dc2626; display: flex; align-items: center; justify-content: center; font-size: 1.5rem; }
+.donor-page-title { margin: 0 0 4px; font-size: 1.35rem; }
+.donor-corner-actions { display: flex; gap: 10px; align-items: center; flex-wrap: wrap; }
+.donor-back-req-btn { background: #f1f5f9; border: 1px solid #cbd5e1; color: var(--text); font-weight: 700; cursor: pointer; }
+.donor-profile-corner-btn { display: flex; flex-direction: column; align-items: center; gap: 2px; padding: 8px 14px; border-radius: 12px; border: 2px solid #15803d; background: #f0fdf4; color: #14532d; cursor: pointer; }
+.donor-profile-corner-btn.active { background: #15803d; color: #fff; }
+.donor-corner-emoji { font-size: 1.3rem; line-height: 1; }
+.donor-corner-label { font-size: 0.78rem; font-weight: 700; }
+
+.donor-panel-box { display: flex; flex-direction: column; gap: 14px; }
+.donor-req-box { border: 2px solid #2563eb; background: #f8fbff; border-radius: 16px; padding: 16px; }
+.donor-req-box-head { display: flex; justify-content: space-between; align-items: center; gap: 10px; flex-wrap: wrap; margin-bottom: 12px; }
+.donor-req-badge { background: #dc2626; color: #fff; font-size: 0.8rem; font-weight: 800; padding: 4px 12px; border-radius: 999px; }
+
+.donor-profile-card { border: 2px solid #16a34a; background: #f0fdf4; border-radius: 14px; padding: 18px; }
+.donor-profile-head { display: flex; align-items: center; gap: 12px; margin-bottom: 12px; }
+.donor-avatar { width: 56px; height: 56px; border-radius: 999px; background: #15803d; color: #fff; font-weight: 800; font-size: 1.15rem; display: flex; align-items: center; justify-content: center; }
+.donor-name { margin: 0; }
+.donor-profile-form { display: flex; flex-direction: column; gap: 10px; }
+.donor-mini-grid { display: grid; grid-template-columns: repeat(3, minmax(0, 1fr)); gap: 10px; }
+.donor-save-btn { padding: 9px 14px; font-size: 0.9rem; align-self: flex-start; }
+.donor-meta-row { display: flex; flex-direction: column; font-size: 0.88rem; }
+.donor-meta-row span { color: var(--muted); font-size: 0.78rem; }
+.donor-avail-card { border: 1px solid #cbd5e1; border-radius: 12px; padding: 14px; background: #fff; }
+.donor-avail-head { display: flex; justify-content: space-between; align-items: center; margin-bottom: 8px; }
+.avail-toggle { border: none; border-radius: 999px; padding: 5px 16px; font-weight: 700; color: #fff; cursor: pointer; }
+.avail-toggle.on { background: #15803d; }
+.avail-toggle.off { background: #64748b; }
+.btn-mark-donated { margin-top: 10px; background: #b45309; color: #fff; border: none; font-size: 0.86rem; font-weight: 700; padding: 9px 14px; cursor: pointer; align-self: flex-start; }
+.donor-elig-card { border: 1px solid #f59e0b; background: #fffbeb; border-radius: 12px; padding: 12px 14px; font-size: 0.88rem; }
+.donor-elig-card.locked-card { border-color: #dc2626; background: #fef2f2; color: #991b1b; }
+.donor-elig-card p { margin: 6px 0 0; }
+
+.donor-camp-card { border: 2px solid #0284c7; background: #f0f9ff; border-radius: 12px; padding: 14px 16px; }
+.donor-camp-head { display: flex; justify-content: space-between; align-items: center; margin-bottom: 10px; }
+.donor-camp-list { display: flex; flex-direction: column; gap: 8px; }
+.donor-camp-item { display: flex; justify-content: space-between; align-items: center; gap: 12px; flex-wrap: wrap; background: #fff; border: 1px solid #bae6fd; border-radius: 10px; padding: 10px 12px; }
+.camp-reminded { background: #15803d; color: #fff; border-color: #15803d; }
+
+.donor-history-card { border: 2px solid #0f766e; background: #f0fdfa; border-radius: 12px; padding: 14px 16px; }
+.donor-history-head { display: flex; justify-content: space-between; align-items: center; margin-bottom: 10px; }
+.donor-history-list { display: flex; flex-direction: column; gap: 8px; }
+.donor-history-item { display: flex; justify-content: space-between; align-items: center; gap: 12px; flex-wrap: wrap; background: #fff; border: 1px solid #99f6e4; border-radius: 10px; padding: 10px 12px; }
+
+.donor-req-card { border: 2px solid #cbd5e1; border-radius: 12px; padding: 14px 16px; margin-bottom: 10px; background: #fff; }
+.donor-req-card:last-child { margin-bottom: 0; }
+.border-crit { border-color: #dc2626; }
+.border-emerg { border-color: #d97706; }
+.border-soon { border-color: #2563eb; }
+.donor-req-top { display: flex; justify-content: space-between; gap: 12px; flex-wrap: wrap; }
+.donor-req-name { font-size: 1.05rem; }
+.donor-tags { display: flex; gap: 6px; align-items: center; flex-wrap: wrap; }
+.tag-bg, .tag-urg, .tag-slip { padding: 3px 10px; border-radius: 999px; color: #fff; font-size: 0.78rem; font-weight: 700; }
+.tag-bg { background: #dc2626; }
+.tag-crit { background: #b91c1c; }
+.tag-emerg { background: #d97706; }
+.tag-soon { background: #2563eb; }
+.tag-slip { background: #15803d; }
+.donor-req-actions { display: flex; gap: 10px; margin-top: 12px; flex-wrap: wrap; }
+.btn-accept, .btn-reject, .btn-deliver { border: none; color: #fff; font-weight: 700; padding: 6px 12px; border-radius: 8px; cursor: pointer; }
+.btn-accept { background: #15803d; }
+.btn-accept:disabled,
+.btn-reject:disabled { background: #94a3b8; cursor: not-allowed; opacity: 0.7; }
+.btn-deliver { background: #1d4ed8; }
+.btn-reject { background: #dc2626; }
+
+/* Blood Bank Dashboard */
+.bb-shell { display: grid; grid-template-columns: 260px 1fr; background: var(--card); border: 1px solid var(--border); border-radius: 14px; overflow: hidden; min-height: 580px; }
+.bb-sidebar { background: #fff7ed; border-right: 1px solid #fed7aa; padding: 18px 14px; display: flex; flex-direction: column; gap: 14px; }
+.bb-id-badge { font-weight: 800; color: var(--orange); font-size: 1rem; }
+.bb-account-card { background: #fff; border: 1px solid #fdba74; border-radius: 12px; padding: 12px; display: flex; flex-direction: column; gap: 5px; }
+.bb-account-head { display: flex; justify-content: space-between; align-items: center; gap: 8px; margin-bottom: 4px; }
+.bb-account-title { font-weight: 700; color: var(--orange); }
+.bb-account-name { font-weight: 700; font-size: 0.96rem; }
+.bb-account-form { display: flex; flex-direction: column; gap: 8px; margin-top: 10px; padding-top: 10px; border-top: 1px solid #fed7aa; }
+.bb-account-form input, .bb-account-form select { padding: 7px 9px; font-size: 0.85rem; }
+.bb-account-actions { display: flex; gap: 6px; align-items: center; flex-wrap: wrap; }
+.bb-save-btn { padding: 7px 12px; font-size: 0.84rem; }
+.bb-main { padding: 22px; }
+.bb-banner-head { display: flex; align-items: center; gap: 10px; margin-bottom: 14px; padding-bottom: 10px; border-bottom: 1px solid var(--border); }
+.bb-banner-emoji { font-size: 1.45rem; line-height: 1; }
+.bb-banner-title { margin: 0; font-size: 1.35rem; color: var(--text); }
+.bb-kpi-grid { display: grid; grid-template-columns: repeat(3, minmax(0, 1fr)); gap: 16px; }
+.bb-kpi-card { border: 2px solid #cbd5e1; border-radius: 14px; padding: 16px; text-align: center; background: #fff; }
+.kpi-green { border-color: #16a34a; }
+.kpi-amber { border-color: #f59e0b; }
+.kpi-blue { border-color: #2563eb; }
+.kpi-label { font-weight: 700; margin-bottom: 8px; }
+.kpi-adjust-row { display: flex; align-items: center; justify-content: center; gap: 14px; }
+.kpi-number { font-size: 1.9rem; font-weight: 800; }
+.kpi-number.amber { color: #d97706; font-size: 1.5rem; }
+.kpi-number.blue { color: #2563eb; }
+.kpi-alert-btn { margin-top: 8px; background: #ea580c; color: #fff; border: none; border-radius: 999px; padding: 5px 14px; font-size: 0.82rem; font-weight: 700; cursor: pointer; }
+.bb-expiry-panel { margin-top: 14px; padding: 12px; border: 1px solid #f59e0b; border-radius: 10px; background: #fffbeb; }
+.bb-group-grid { display: grid; grid-template-columns: repeat(4, minmax(0, 1fr)); gap: 12px; }
+.bb-group-card { background: #fff; border: 2px solid #16a34a; border-radius: 12px; padding: 12px; display: flex; flex-direction: column; gap: 8px; }
+.bb-group-card.low { border-color: #dc2626; }
+.bb-group-card.selected { box-shadow: 0 0 0 3px rgba(234, 88, 12, 0.28); }
+.bb-bg-head { display: flex; justify-content: space-between; align-items: center; cursor: pointer; }
+.bb-bg-title { font-size: 1.2rem; font-weight: 800; color: #15803d; }
+.bb-group-card.low .bb-bg-title { color: #dc2626; }
+.bb-bg-units { font-size: 0.92rem; color: #334155; }
+.bb-card-controls { display: flex; gap: 5px; align-items: center; }
+.bb-mini-btn { padding: 4px 8px; font-size: 0.82rem; font-weight: 700; border: none; border-radius: 6px; color: #fff; cursor: pointer; }
+.bb-mini-btn.minus { background: #dc2626; }
+.bb-mini-btn.plus { background: #15803d; }
+.bb-mini-btn.set { background: #334155; }
+.bb-inline-input { width: 58px; padding: 4px 6px; font-size: 0.82rem; }
+.bb-exp-label { font-size: 0.78rem; color: var(--muted); gap: 3px; }
+.bb-exp-input { padding: 4px 6px; font-size: 0.8rem; }
+.low-tag { color: #dc2626; font-weight: 700; font-size: 0.78rem; }
+.bb-req-row { display: flex; justify-content: space-between; align-items: center; flex-wrap: wrap; gap: 10px; border: 1px solid var(--border); border-radius: 10px; padding: 12px 14px; margin-bottom: 10px; background: #fff; }
+.bb-req-info { display: flex; flex-direction: column; gap: 3px; }
+.bb-alert-card { display: flex; justify-content: space-between; align-items: center; flex-wrap: wrap; gap: 10px; border: 1px solid #fed7aa; background: #fff7ed; border-radius: 10px; padding: 12px 14px; margin-bottom: 10px; }
+.bb-alert-card.delivered { border-color: #86efac; background: #f0fdf4; }
+.bb-alert-card.rejected { border-color: #fca5a5; background: #fef2f2; }
+
+/* Modals */
+.modal-backdrop { position: fixed; inset: 0; background: rgba(15, 23, 42, 0.55); display: flex; align-items: center; justify-content: center; padding: 18px; z-index: 999; }
+.modal-card { background: #fff; border-radius: 14px; width: 100%; max-width: 500px; padding: 20px; box-shadow: 0 20px 50px rgba(0, 0, 0, 0.2); }
+.map-modal-card { max-width: 760px; }
+.map-panel-head { display: flex; justify-content: space-between; align-items: center; gap: 10px; flex-wrap: wrap; margin-bottom: 10px; }
+.map-panel-actions { display: flex; gap: 8px; align-items: center; flex-wrap: wrap; }
+.btn-map-link { text-decoration: none; background: #15803d; color: #fff; font-size: 0.84rem; font-weight: 700; padding: 6px 12px; border-radius: 8px; }
+.map-frame { width: 100%; height: 340px; border: 1px solid #cbd5e1; border-radius: 10px; background: #fff; }
+.loc-option-list { display: flex; flex-direction: column; gap: 10px; margin: 14px 0; }
+.loc-option { display: flex; flex-direction: row; align-items: flex-start; gap: 10px; border: 1px solid #cbd5e1; border-radius: 10px; padding: 10px 12px; cursor: pointer; }
+.modal-actions { display: flex; justify-content: flex-end; gap: 10px; margin-top: 14px; }
+
+.muted { color: var(--muted); font-size: 0.86rem; }
+.msg { margin-top: 10px; font-weight: 600; color: var(--crimson); }
+
+@media (max-width: 960px) {
+  .patient-shell, .bb-shell, .bb-kpi-grid, .bb-group-grid, .finder-top, .role-grid, .role-dash-grid, .hosp-req-grid, .admin-verify-grid, .donor-mini-grid { grid-template-columns: 1fr; }
+}
